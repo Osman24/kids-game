@@ -21,16 +21,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OptIn
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.TextStyle
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.FontWeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +45,10 @@ import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Offset
 import androidx.compose.ui.graphics.drawscope.drawCircle
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -81,6 +84,7 @@ enum class Screen {
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun SplashScreen(onFinished: () -> Unit) {
     val launchCallback = rememberUpdatedState(onFinished)
 
@@ -151,27 +155,33 @@ fun SplashScreen(onFinished: () -> Unit) {
 
 @Composable
 fun BallGraphic(bounceOffset: Float, scale: Float) {
+    val density = LocalDensity.current
+    val ballRadius = with(density) { 40f.dp.toPx() }
+    val dotRadius = with(density) { 12f.dp.toPx() }
+    val dotOffset = with(density) { 16f.dp.toPx() }
+
     Canvas(
         modifier = Modifier
-            .size(120.dp)
+            .size(with(density) { 120f.dp.toPx() })
             .scale(scale)
     ) {
         val centerX = size.width / 2
         val centerY = size.height / 2 - bounceOffset
         drawCircle(
             color = Color.White,
-            radius = 40.dp.toPx(),
+            radius = ballRadius,
             center = Offset(centerX, centerY)
         )
         drawCircle(
             color = Color(0xFFFF6B6B),
-            radius = 12.dp.toPx(),
-            center = Offset(centerX - 16.dp.toPx(), centerY - 16.dp.toPx())
+            radius = dotRadius,
+            center = Offset(centerX - dotOffset, centerY - dotOffset)
         )
     }
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun HomeScreen() {
     Scaffold(
         topBar = {
