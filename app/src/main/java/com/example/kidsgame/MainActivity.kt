@@ -156,21 +156,19 @@ fun SplashScreen(onFinished: () -> Unit) {
 @Composable
 fun BallGraphic(bounceOffset: Float, scale: Float) {
     val density = LocalDensity.current.density
+    val center = 60f * density
     Canvas(
         modifier = Modifier.size(120f * density).scale(scale)
     ) {
         drawCircle(
             color = Color.White,
             radius = 40f * density,
-            center = Offset(size.width / 2f, size.height / 2f - bounceOffset)
+            center = Offset(center, center - bounceOffset)
         )
         drawCircle(
             color = Color(0xFFFF6B6B),
             radius = 12f * density,
-            center = Offset(
-                size.width / 2f - 16f * density,
-                size.height / 2f - bounceOffset - 16f * density
-            )
+            center = Offset(center - 16f * density, center - bounceOffset - 16f * density)
         )
     }
 }
